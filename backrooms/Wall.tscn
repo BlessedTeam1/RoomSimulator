@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://cldfrxvapj68k"]
 
+[sub_resource type="Gradient" id="Gradient_61bxy"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_u3qo1"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5ruuo"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_u3qo1")
+color_ramp = SubResource("Gradient_61bxy")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gw2vq"]
+albedo_texture = SubResource("NoiseTexture2D_5ruuo")
+
 [sub_resource type="BoxMesh" id="BoxMesh_wall"]
+material = SubResource("StandardMaterial3D_gw2vq")
 size = Vector3(3, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall"]

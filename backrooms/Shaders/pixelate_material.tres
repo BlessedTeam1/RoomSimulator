@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4ovibfrfnm57"]
+
+[ext_resource type="Shader" uid="uid://bfygsslylrfxo" path="res://Shaders/pixelate.gdshader" id="1_pixelate"]
+
+[resource]
+shader = ExtResource("1_pixelate")
+shader_parameter/pixel_size = 4
+shader_parameter/palette_steps = 0
+shader_parameter/dither = true

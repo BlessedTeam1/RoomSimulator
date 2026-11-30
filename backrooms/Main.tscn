@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dingj6v55b85t" path="res://player.gd" id="1_glv2v"]
 [ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator.gd" id="1_uu6xs"]
-[ext_resource type="PackedScene" uid="uid://gkfmgrgpaeca" path="res://Room.tscn" id="2_r0du0"]
+[ext_resource type="PackedScene" uid="uid://gkfmgrgpaeca" path="res://Rooms/Room.tscn" id="2_r0du0"]
+[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="3_fos0i"]
+[ext_resource type="Script" uid="uid://p3lcd48hqc62" path="res://oceanAnimation.gd" id="4_cm0pq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3cq07"]
 radius = 0.35
@@ -112,9 +114,10 @@ color_ramp = SubResource("Gradient_r0du0")
 seamless = true
 
 [sub_resource type="Gradient" id="Gradient_cm0pq"]
+offsets = PackedFloat32Array(0, 0.03954804, 0.37853107, 0.46892655, 0.6158192, 0.8757062, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.50356454, 0.39192942, 0.37585664, 0.8352941, 0.75141245, 0.75141245, 0.75141245, 1, 0.16949153, 0.16949153, 0.16949153, 1, 0.16677864, 0.16677864, 0.16677864, 1, 0.13771187, 0.13771187, 0.13771187, 1, 0, 0, 0, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_3dxm6"]
-noise_type = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fos0i"]
 width = 1024
@@ -125,7 +128,7 @@ seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cm0pq"]
 shader = SubResource("Shader_r0du0")
-shader_parameter/sky_top_color = Color(0.385, 0.454, 0.55, 1)
+shader_parameter/sky_top_color = Color(0.09369726, 0.075574376, 0.23933095, 1)
 shader_parameter/sky_horizon_color = Color(0.6463, 0.6558, 0.6708, 1)
 shader_parameter/inv_sky_curve = 3.999999841054287
 shader_parameter/ground_bottom_color = Color(0.2, 0.169, 0.133, 1)
@@ -136,12 +139,12 @@ shader_parameter/inv_sun_curve = 22.782017
 shader_parameter/exposure = 1.0
 shader_parameter/cloud_texture = SubResource("NoiseTexture2D_r0du0")
 shader_parameter/cloud_texture2 = SubResource("NoiseTexture2D_fos0i")
-shader_parameter/cloud_direction = Vector2(0, 0)
-shader_parameter/cloud_direction2 = Vector2(0, 0)
-shader_parameter/cloud_scale = Vector2(0, 0)
+shader_parameter/cloud_direction = Vector2(1, 0)
+shader_parameter/cloud_direction2 = Vector2(1, 0)
+shader_parameter/cloud_scale = Vector2(0.1, 0.1)
 shader_parameter/cloud_distance = 0.0
-shader_parameter/cloud_speed = Vector2(0, 0)
-shader_parameter/cloud_speed2 = Vector2(0, 0)
+shader_parameter/cloud_speed = Vector2(1, 1)
+shader_parameter/cloud_speed2 = Vector2(1, 1)
 shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
 
 [sub_resource type="Sky" id="Sky_r0du0"]
@@ -149,14 +152,88 @@ sky_material = SubResource("ShaderMaterial_cm0pq")
 
 [sub_resource type="Environment" id="Environment_3cq07"]
 background_mode = 2
+background_energy_multiplier = 0.5
 sky = SubResource("Sky_r0du0")
 ambient_light_source = 3
-ambient_light_color = Color(0.7370044, 0.07677328, 0.13930035, 1)
+ambient_light_color = Color(0.9997526, 0.98053294, 0.97849196, 1)
+ambient_light_sky_contribution = 0.1
+ambient_light_energy = 0.05
 fog_light_color = Color(0.5921723, 0.08363628, 0.0009218483, 1)
+fog_light_energy = 0.1
+fog_sun_scatter = 0.05
+fog_density = 0.1
+fog_sky_affect = 0.8
+volumetric_fog_sky_affect = 0.5
 
 [sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_t5p3f"]
 
 [sub_resource type="Compositor" id="Compositor_wgvi8"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fos0i"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cm0pq"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_fos0i")
+seamless = true
+as_normal_map = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgr22"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3dxm6"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_lgr22")
+seamless = true
+seamless_blend_skirt = 0.035
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
+albedo_color = Color(0.8235294, 0.047058824, 0, 1)
+albedo_texture = SubResource("NoiseTexture2D_cm0pq")
+metallic_specular = 0.0
+roughness = 0.0
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_3dxm6")
+
+[sub_resource type="QuadMesh" id="QuadMesh_t5p3f"]
+
+[sub_resource type="Animation" id="Animation_r0du0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material_override:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cm0pq"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material_override:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fos0i"]
+_data = {
+&"RESET": SubResource("Animation_r0du0"),
+&"new_animation": SubResource("Animation_cm0pq")
+}
 
 [node name="Main" type="Node3D" unique_id=279336370]
 script = ExtResource("1_uu6xs")
@@ -164,8 +241,9 @@ room_scene = ExtResource("2_r0du0")
 
 [node name="Lights" type="Node" parent="." unique_id=1794578143]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=867350875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9103627, 1.4882193, -1.3150401)
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1808684769]
+transform = Transform3D(1, 0, 0, 0, -0.009189043, 0.9999578, 0, -0.9999578, -0.009189043, 0, 3.3531432, 0)
+light_energy = 2.071
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=731398294]
 script = ExtResource("1_glv2v")
@@ -187,3 +265,24 @@ compositor = SubResource("Compositor_wgvi8")
 [node name="Degenerator" type="Node3D" parent="." unique_id=1920281297]
 script = ExtResource("1_uu6xs")
 room_scene = ExtResource("2_r0du0")
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1791712555]
+transform = Transform3D(1000, 0, 0, 0, -4.371139e-05, 1, 0, -1000, -4.371139e-08, 0, -50, 0)
+material_override = SubResource("StandardMaterial3D_r0du0")
+mesh = SubResource("QuadMesh_t5p3f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ocean" unique_id=1106586445]
+libraries/ = SubResource("AnimationLibrary_fos0i")
+speed_scale = 0.01
+script = ExtResource("4_cm0pq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1339546523]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1707196549]
+material = ExtResource("3_fos0i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

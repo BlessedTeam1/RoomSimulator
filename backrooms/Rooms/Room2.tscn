@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dlfoqif0ljhes"]
+
+[ext_resource type="PackedScene" uid="uid://cldfrxvapj68k" path="res://Wall.tscn" id="1_8mopa"]
+
+[sub_resource type="Gradient" id="Gradient_u3qo1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5ruuo"]
+noise_type = 3
+seed = 258516
+frequency = 0.935
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gw2vq"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_5ruuo")
+color_ramp = SubResource("Gradient_u3qo1")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_hgg63"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1loai"]
+noise_type = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_61bxy"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_1loai")
+color_ramp = SubResource("Gradient_hgg63")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ctwm"]
+albedo_texture = SubResource("NoiseTexture2D_gw2vq")
+metallic_specular = 0.0
+roughness_texture = SubResource("NoiseTexture2D_61bxy")
+
+[sub_resource type="BoxMesh" id="BoxMesh_slab"]
+material = SubResource("StandardMaterial3D_6ctwm")
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slab"]
+size = Vector3(8, 0.2, 8)
+
+[node name="Room" type="Node3D" unique_id=644337445]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1002650465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1270706577]
+mesh = SubResource("BoxMesh_slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=895505347]
+shape = SubResource("BoxShape3D_slab")
+
+[node name="Ceiling" type="StaticBody3D" parent="." unique_id=1149697261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling" unique_id=504907728]
+mesh = SubResource("BoxMesh_slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling" unique_id=1840760120]
+shape = SubResource("BoxShape3D_slab")
+
+[node name="Walls" type="Node3D" parent="." unique_id=652242429]
+
+[node name="North1" parent="Walls" unique_id=727395728 instance=ExtResource("1_8mopa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, -4)
+
+[node name="North2" parent="Walls" unique_id=1148069502 instance=ExtResource("1_8mopa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, -4)
+
+[node name="South1" parent="Walls" unique_id=626382774 instance=ExtResource("1_8mopa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, 4)
+
+[node name="South2" parent="Walls" unique_id=532399818 instance=ExtResource("1_8mopa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, 4)
+
+[node name="East1" parent="Walls" unique_id=490751194 instance=ExtResource("1_8mopa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 1.5, -2.5)
+
+[node name="East2" parent="Walls" unique_id=1680929880 instance=ExtResource("1_8mopa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 1.5, 2.5)
+
+[node name="West1" parent="Walls" unique_id=1323151087 instance=ExtResource("1_8mopa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 1.5, -2.5)
+
+[node name="West2" parent="Walls" unique_id=1486325668 instance=ExtResource("1_8mopa")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 1.5, 2.5)
