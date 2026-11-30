@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://gkfmgrgpaeca"]
+
+[ext_resource type="PackedScene" uid="uid://cldfrxvapj68k" path="res://Wall.tscn" id="1_wall"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_slab"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slab"]
+size = Vector3(8, 0.2, 8)
+
+[node name="Room" type="Node3D" unique_id=644337445]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1002650465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1270706577]
+mesh = SubResource("BoxMesh_slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=895505347]
+shape = SubResource("BoxShape3D_slab")
+
+[node name="Ceiling" type="StaticBody3D" parent="." unique_id=1149697261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling" unique_id=504907728]
+mesh = SubResource("BoxMesh_slab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling" unique_id=1840760120]
+shape = SubResource("BoxShape3D_slab")
+
+[node name="Walls" type="Node3D" parent="." unique_id=652242429]
+
+[node name="North1" parent="Walls" unique_id=727395728 instance=ExtResource("1_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, -4)
+
+[node name="North2" parent="Walls" unique_id=1148069502 instance=ExtResource("1_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, -4)
+
+[node name="South1" parent="Walls" unique_id=626382774 instance=ExtResource("1_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, 4)
+
+[node name="South2" parent="Walls" unique_id=532399818 instance=ExtResource("1_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, 4)
+
+[node name="East1" parent="Walls" unique_id=490751194 instance=ExtResource("1_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 1.5, -2.5)
+
+[node name="East2" parent="Walls" unique_id=1680929880 instance=ExtResource("1_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 1.5, 2.5)
+
+[node name="West1" parent="Walls" unique_id=1323151087 instance=ExtResource("1_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 1.5, -2.5)
+
+[node name="West2" parent="Walls" unique_id=1486325668 instance=ExtResource("1_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 1.5, 2.5)
