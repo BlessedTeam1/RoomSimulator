@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctgbqcb2sw4j1"]
 
 [ext_resource type="PackedScene" uid="uid://cldfrxvapj68k" path="res://Wall.tscn" id="1_wt6t0"]
+[ext_resource type="PackedScene" path="res://CeilingLight.tscn" id="2_hocdy"]
 
 [sub_resource type="Gradient" id="Gradient_u3qo1"]
 
@@ -87,3 +88,6 @@ transform = Transform3D(-1.1802075e-07, 0, 1, 0, 1, 0, -2.7, 0, -4.371139e-08, 4
 
 [node name="West1" parent="Walls" unique_id=1323151087 instance=ExtResource("1_wt6t0")]
 transform = Transform3D(-1.1802075e-07, 0, 1, 0, 1, 0, -2.7, 0, -4.371139e-08, -4, 1.5, 0.016479969)
+
+[node name="CeilingLight" parent="." unique_id=1449586764 instance=ExtResource("2_hocdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)

@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dingj6v55b85t" path="res://player.gd" id="1_glv2v"]
 [ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator.gd" id="1_uu6xs"]
-[ext_resource type="PackedScene" uid="uid://gkfmgrgpaeca" path="res://Rooms/Room.tscn" id="2_r0du0"]
+[ext_resource type="Shader" uid="uid://bitv7fnucs3fs" path="res://Shaders/ocean.gdshader" id="3_3dxm6"]
 [ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="3_fos0i"]
-[ext_resource type="Script" uid="uid://p3lcd48hqc62" path="res://oceanAnimation.gd" id="4_cm0pq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3cq07"]
 radius = 0.35
@@ -154,96 +153,68 @@ sky_material = SubResource("ShaderMaterial_cm0pq")
 background_mode = 2
 background_energy_multiplier = 0.5
 sky = SubResource("Sky_r0du0")
-ambient_light_source = 3
-ambient_light_color = Color(0.9997526, 0.98053294, 0.97849196, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22745098, 0.019607844, 0.019607844, 1)
 ambient_light_sky_contribution = 0.1
-ambient_light_energy = 0.05
-fog_light_color = Color(0.5921723, 0.08363628, 0.0009218483, 1)
-fog_light_energy = 0.1
+ambient_light_energy = 0.4
+fog_enabled = true
+fog_light_color = Color(0.22745098, 0.019607844, 0.019607844, 1)
 fog_sun_scatter = 0.05
-fog_density = 0.1
-fog_sky_affect = 0.8
+fog_density = 0.012
+fog_sky_affect = 0.9
 volumetric_fog_sky_affect = 0.5
 
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_t5p3f"]
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cm0pq"]
 
 [sub_resource type="Compositor" id="Compositor_wgvi8"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fos0i"]
-frequency = 0.03
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgr22"]
+noise_type = 3
+seed = 258516
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cm0pq"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_fos0i")
+noise = SubResource("FastNoiseLite_lgr22")
 seamless = true
 as_normal_map = true
-seamless_blend_skirt = 1.0
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgr22"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_trn2v"]
+noise_type = 0
+seed = 67
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3dxm6"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_lgr22")
+noise = SubResource("FastNoiseLite_trn2v")
 seamless = true
-seamless_blend_skirt = 0.035
+as_normal_map = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
-albedo_color = Color(0.8235294, 0.047058824, 0, 1)
-albedo_texture = SubResource("NoiseTexture2D_cm0pq")
-metallic_specular = 0.0
-roughness = 0.0
-normal_enabled = true
-normal_texture = SubResource("NoiseTexture2D_3dxm6")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fos0i"]
+render_priority = 0
+shader = ExtResource("3_3dxm6")
+shader_parameter/normal_a = SubResource("NoiseTexture2D_cm0pq")
+shader_parameter/normal_b = SubResource("NoiseTexture2D_3dxm6")
+shader_parameter/deep_color = Color(0.08, 0, 0, 1)
+shader_parameter/shallow_color = Color(0.45, 0.03, 0.02, 1)
+shader_parameter/scale_a = 0.03
+shader_parameter/scale_b = 0.07
+shader_parameter/speed_a = Vector2(0.012, 0.006)
+shader_parameter/speed_b = Vector2(-0.009, 0.014)
+shader_parameter/normal_strength = 0.8
+shader_parameter/roughness_value = 0.12
 
 [sub_resource type="QuadMesh" id="QuadMesh_t5p3f"]
 
-[sub_resource type="Animation" id="Animation_r0du0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:material_override:uv1_offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_cm0pq"]
-resource_name = "new_animation"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:material_override:uv1_offset")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(1, 0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_fos0i"]
-_data = {
-&"RESET": SubResource("Animation_r0du0"),
-&"new_animation": SubResource("Animation_cm0pq")
-}
-
 [node name="Main" type="Node3D" unique_id=279336370]
 script = ExtResource("1_uu6xs")
-room_scene = ExtResource("2_r0du0")
 
 [node name="Lights" type="Node" parent="." unique_id=1794578143]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1808684769]
-transform = Transform3D(1, 0, 0, 0, -0.009189043, 0.9999578, 0, -0.9999578, -0.009189043, 0, 3.3531432, 0)
-light_energy = 2.071
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=487878726]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 0, 0)
+light_color = Color(1, 0.3529412, 0.27058825, 1)
+light_energy = 0.4
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=731398294]
 script = ExtResource("1_glv2v")
@@ -259,22 +230,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571408930]
 environment = SubResource("Environment_3cq07")
-camera_attributes = SubResource("CameraAttributesPhysical_t5p3f")
+camera_attributes = SubResource("CameraAttributesPractical_cm0pq")
 compositor = SubResource("Compositor_wgvi8")
 
 [node name="Degenerator" type="Node3D" parent="." unique_id=1920281297]
 script = ExtResource("1_uu6xs")
-room_scene = ExtResource("2_r0du0")
 
 [node name="Ocean" type="MeshInstance3D" parent="." unique_id=1791712555]
-transform = Transform3D(1000, 0, 0, 0, -4.371139e-05, 1, 0, -1000, -4.371139e-08, 0, -50, 0)
-material_override = SubResource("StandardMaterial3D_r0du0")
+transform = Transform3D(1000, 0, 0, 0, -4.371139e-05, 1, 0, -1000, -4.371139e-08, 0, -13.288376, 0)
+material_override = SubResource("ShaderMaterial_fos0i")
 mesh = SubResource("QuadMesh_t5p3f")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Ocean" unique_id=1106586445]
-libraries/ = SubResource("AnimationLibrary_fos0i")
-speed_scale = 0.01
-script = ExtResource("4_cm0pq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1339546523]
 
