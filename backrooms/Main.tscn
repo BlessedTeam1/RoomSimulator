@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://cnrkc64hk5ok5"]
+
+[ext_resource type="Script" uid="uid://dingj6v55b85t" path="res://player.gd" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator.gd" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://gkfmgrgpaeca" path="res://Room.tscn" id="2_r0du0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3cq07"]
+radius = 0.35
+height = 1.5
+
+[sub_resource type="Shader" id="Shader_r0du0"]
+code = "
+// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable.mono's ProceduralSkyMaterial.
+
+shader_type sky;
+render_mode use_debanding;
+
+uniform vec4 sky_top_color : source_color = vec4(0.385, 0.454, 0.55, 1.0);
+uniform vec4 sky_horizon_color : source_color = vec4(0.646, 0.656, 0.67, 1.0);
+uniform float inv_sky_curve : hint_range(1, 100) = 4.0;
+uniform vec4 ground_bottom_color : source_color = vec4(0.2, 0.169, 0.133, 1.0);
+uniform vec4 ground_horizon_color : source_color = vec4(0.646, 0.656, 0.67, 1.0);
+uniform float inv_ground_curve : hint_range(1, 100) = 30.0;
+uniform float sun_angle_max = 0.877;
+uniform float inv_sun_curve : hint_range(1, 100) = 22.78;
+uniform float exposure : hint_range(0, 128) = 1.0;
+
+uniform sampler2D cloud_texture;
+uniform sampler2D cloud_texture2;
+
+uniform vec2 cloud_direction;
+uniform vec2 cloud_direction2;
+uniform vec2 cloud_scale;
+uniform float cloud_distance;
+uniform vec2 cloud_speed;
+uniform vec2 cloud_speed2;
+
+uniform sampler2D sky_cover : filter_linear, source_color, hint_default_black;
+uniform vec4 sky_cover_modulate : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+
+void sky() {
+	float v_angle = clamp(EYEDIR.y, -1.0, 1.0);
+	vec3 sky = mix(sky_top_color.rgb, sky_horizon_color.rgb, clamp(pow(1.0 - v_angle, inv_sky_curve), 0.0, 1.0));
+
+	if (LIGHT0_ENABLED) {
+		float sun_angle = dot(LIGHT0_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT0_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT0_COLOR * LIGHT0_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT0_COLOR * LIGHT0_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (LIGHT1_ENABLED) {
+		float sun_angle = dot(LIGHT1_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT1_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT1_COLOR * LIGHT1_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT1_COLOR * LIGHT1_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (LIGHT2_ENABLED) {
+		float sun_angle = dot(LIGHT2_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT2_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT2_COLOR * LIGHT2_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT2_COLOR * LIGHT2_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	if (LIGHT3_ENABLED) {
+		float sun_angle = dot(LIGHT3_DIRECTION, EYEDIR);
+		float sun_size = cos(LIGHT3_SIZE);
+		if (sun_angle > sun_size) {
+			sky = LIGHT3_COLOR * LIGHT3_ENERGY;
+		} else if (sun_angle > sun_angle_max) {
+			float c2 = (sun_size - sun_angle) / (sun_size - sun_angle_max);
+			sky = mix(sky, LIGHT3_COLOR * LIGHT3_ENERGY, clamp(pow(1.0 - c2, inv_sun_curve), 0.0, 1.0));
+		}
+	}
+
+	
+	
+	vec3 ground = mix(ground_bottom_color.rgb, ground_horizon_color.rgb, clamp(pow(1.0 + v_angle, inv_ground_curve), 0.0, 1.0));
+
+	vec2 sky_uv = EYEDIR.xz / EYEDIR.y;
+	vec3 clouds = texture(cloud_texture, (sky_uv*cloud_scale) + (TIME*cloud_direction*cloud_speed*.01)).rgb - texture(cloud_texture2, (sky_uv * cloud_scale) + (TIME * cloud_direction2 * cloud_speed2*.01)).rgb;
+	clouds = clouds - smoothstep(0.0, EYEDIR.y, cloud_distance);
+	clouds = clamp(clouds,0,1);
+	sky += clouds;
+
+	COLOR = mix(ground, sky, step(0.0, EYEDIR.y)) * exposure;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_r0du0"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cm0pq"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r0du0"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_cm0pq")
+color_ramp = SubResource("Gradient_r0du0")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_cm0pq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3dxm6"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fos0i"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_3dxm6")
+color_ramp = SubResource("Gradient_cm0pq")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cm0pq"]
+shader = SubResource("Shader_r0du0")
+shader_parameter/sky_top_color = Color(0.385, 0.454, 0.55, 1)
+shader_parameter/sky_horizon_color = Color(0.6463, 0.6558, 0.6708, 1)
+shader_parameter/inv_sky_curve = 3.999999841054287
+shader_parameter/ground_bottom_color = Color(0.2, 0.169, 0.133, 1)
+shader_parameter/ground_horizon_color = Color(0.6463, 0.6558, 0.6708, 1)
+shader_parameter/inv_ground_curve = 30.000000670552268
+shader_parameter/sun_angle_max = 0.8660254
+shader_parameter/inv_sun_curve = 22.782017
+shader_parameter/exposure = 1.0
+shader_parameter/cloud_texture = SubResource("NoiseTexture2D_r0du0")
+shader_parameter/cloud_texture2 = SubResource("NoiseTexture2D_fos0i")
+shader_parameter/cloud_direction = Vector2(0, 0)
+shader_parameter/cloud_direction2 = Vector2(0, 0)
+shader_parameter/cloud_scale = Vector2(0, 0)
+shader_parameter/cloud_distance = 0.0
+shader_parameter/cloud_speed = Vector2(0, 0)
+shader_parameter/cloud_speed2 = Vector2(0, 0)
+shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="Sky" id="Sky_r0du0"]
+sky_material = SubResource("ShaderMaterial_cm0pq")
+
+[sub_resource type="Environment" id="Environment_3cq07"]
+background_mode = 2
+sky = SubResource("Sky_r0du0")
+ambient_light_source = 3
+ambient_light_color = Color(0.7370044, 0.07677328, 0.13930035, 1)
+fog_light_color = Color(0.5921723, 0.08363628, 0.0009218483, 1)
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_t5p3f"]
+
+[sub_resource type="Compositor" id="Compositor_wgvi8"]
+
+[node name="Main" type="Node3D" unique_id=279336370]
+script = ExtResource("1_uu6xs")
+room_scene = ExtResource("2_r0du0")
+
+[node name="Lights" type="Node" parent="." unique_id=1794578143]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=867350875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9103627, 1.4882193, -1.3150401)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=731398294]
+script = ExtResource("1_glv2v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=899768664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_3cq07")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=2113116952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=2126083034]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571408930]
+environment = SubResource("Environment_3cq07")
+camera_attributes = SubResource("CameraAttributesPhysical_t5p3f")
+compositor = SubResource("Compositor_wgvi8")
+
+[node name="Degenerator" type="Node3D" parent="." unique_id=1920281297]
+script = ExtResource("1_uu6xs")
+room_scene = ExtResource("2_r0du0")
