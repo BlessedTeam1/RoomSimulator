@@ -1,13 +1,9 @@
-[gd_scene format=3 uid="uid://cnrkc64hk5ok5"]
+[gd_scene format=3 uid="uid://dwyhga4hba4p"]
 
-[ext_resource type="Script" uid="uid://dingj6v55b85t" path="res://player.gd" id="1_glv2v"]
-[ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator.gd" id="1_uu6xs"]
-[ext_resource type="Shader" uid="uid://bitv7fnucs3fs" path="res://Shaders/ocean.gdshader" id="3_3dxm6"]
-[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="3_fos0i"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3cq07"]
-radius = 0.35
-height = 1.5
+[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator/Degenerator.gd" id="2_fu7sn"]
+[ext_resource type="Shader" uid="uid://bitv7fnucs3fs" path="res://Shaders/ocean.gdshader" id="3_jix8l"]
+[ext_resource type="Script" uid="uid://dqlgqwnadff4q" path="res://MainMenu/main_menu.gd" id="4_glbon"]
 
 [sub_resource type="Shader" id="Shader_r0du0"]
 code = "
@@ -101,31 +97,31 @@ void sky() {
 }
 "
 
-[sub_resource type="Gradient" id="Gradient_r0du0"]
+[sub_resource type="Gradient" id="Gradient_jix8l"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cm0pq"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_glbon"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r0du0"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_cm0pq")
-color_ramp = SubResource("Gradient_r0du0")
+noise = SubResource("FastNoiseLite_glbon")
+color_ramp = SubResource("Gradient_jix8l")
 seamless = true
 
-[sub_resource type="Gradient" id="Gradient_cm0pq"]
+[sub_resource type="Gradient" id="Gradient_nlkkf"]
 offsets = PackedFloat32Array(0, 0.03954804, 0.37853107, 0.46892655, 0.6158192, 0.8757062, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.50356454, 0.39192942, 0.37585664, 0.8352941, 0.75141245, 0.75141245, 0.75141245, 1, 0.16949153, 0.16949153, 0.16949153, 1, 0.16677864, 0.16677864, 0.16677864, 1, 0.13771187, 0.13771187, 0.13771187, 1, 0, 0, 0, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_3dxm6"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qe12f"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fos0i"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_3dxm6")
-color_ramp = SubResource("Gradient_cm0pq")
+noise = SubResource("FastNoiseLite_qe12f")
+color_ramp = SubResource("Gradient_nlkkf")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cm0pq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qtwp"]
 shader = SubResource("Shader_r0du0")
 shader_parameter/sky_top_color = Color(0.09369726, 0.075574376, 0.23933095, 1)
 shader_parameter/sky_horizon_color = Color(0.6463, 0.6558, 0.6708, 1)
@@ -147,9 +143,9 @@ shader_parameter/cloud_speed2 = Vector2(1, 1)
 shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
 
 [sub_resource type="Sky" id="Sky_r0du0"]
-sky_material = SubResource("ShaderMaterial_cm0pq")
+sky_material = SubResource("ShaderMaterial_8qtwp")
 
-[sub_resource type="Environment" id="Environment_3cq07"]
+[sub_resource type="Environment" id="Environment_dy7ct"]
 background_mode = 2
 background_energy_multiplier = 0.5
 sky = SubResource("Sky_r0du0")
@@ -160,94 +156,144 @@ ambient_light_energy = 0.4
 fog_enabled = true
 fog_light_color = Color(0.22745098, 0.019607844, 0.019607844, 1)
 fog_sun_scatter = 0.05
-fog_density = 0.012
+fog_density = 0.0206
 fog_sky_affect = 0.9
 volumetric_fog_sky_affect = 0.5
 
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cm0pq"]
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_0o4t1"]
 
-[sub_resource type="Compositor" id="Compositor_wgvi8"]
+[sub_resource type="Compositor" id="Compositor_0k4wn"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_lgr22"]
-noise_type = 3
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nlkkf"]
 seed = 258516
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cm0pq"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_lgr22")
+noise = SubResource("FastNoiseLite_nlkkf")
 seamless = true
 as_normal_map = true
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_trn2v"]
-noise_type = 0
-seed = 67
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8qtwp"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3dxm6"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_trn2v")
+noise = SubResource("FastNoiseLite_8qtwp")
 seamless = true
 as_normal_map = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fos0i"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dy7ct"]
 render_priority = 0
-shader = ExtResource("3_3dxm6")
-shader_parameter/normal_a = SubResource("NoiseTexture2D_cm0pq")
-shader_parameter/normal_b = SubResource("NoiseTexture2D_3dxm6")
-shader_parameter/deep_color = Color(0.08, 0, 0, 1)
-shader_parameter/shallow_color = Color(0.45, 0.03, 0.02, 1)
+shader = ExtResource("3_jix8l")
+shader_parameter/blotch_a = SubResource("NoiseTexture2D_cm0pq")
+shader_parameter/blotch_b = SubResource("NoiseTexture2D_3dxm6")
+shader_parameter/base_color = Color(0.38, 0, 0, 1)
+shader_parameter/dark_color = Color(0.07, 0, 0, 1)
 shader_parameter/scale_a = 0.03
 shader_parameter/scale_b = 0.07
 shader_parameter/speed_a = Vector2(0.012, 0.006)
 shader_parameter/speed_b = Vector2(-0.009, 0.014)
-shader_parameter/normal_strength = 0.8
-shader_parameter/roughness_value = 0.12
+shader_parameter/swell_strength = 1.0
+shader_parameter/edge_low = 0.35
+shader_parameter/edge_high = 0.65
+shader_parameter/glow = 0.8
+shader_parameter/ripple_strength = 0.35
+shader_parameter/ripple_fade_distance = 60.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_t5p3f"]
+[sub_resource type="QuadMesh" id="QuadMesh_0o4t1"]
 
-[node name="Main" type="Node3D" unique_id=279336370]
-script = ExtResource("1_uu6xs")
+[node name="MainMenu" type="Node3D" unique_id=1053608064]
 
-[node name="Lights" type="Node" parent="." unique_id=1794578143]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=737828047]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=487878726]
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 0, 0)
-light_color = Color(1, 0.3529412, 0.27058825, 1)
-light_energy = 0.4
-
-[node name="Player" type="CharacterBody3D" parent="." unique_id=731398294]
-script = ExtResource("1_glv2v")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=899768664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_3cq07")
-
-[node name="Head" type="Node3D" parent="Player" unique_id=2113116952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-
-[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=2126083034]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571408930]
-environment = SubResource("Environment_3cq07")
-camera_attributes = SubResource("CameraAttributesPractical_cm0pq")
-compositor = SubResource("Compositor_wgvi8")
-
-[node name="Degenerator" type="Node3D" parent="." unique_id=1920281297]
-script = ExtResource("1_uu6xs")
-
-[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1791712555]
-transform = Transform3D(1000, 0, 0, 0, -4.371139e-05, 1, 0, -1000, -4.371139e-08, 0, -13.288376, 0)
-material_override = SubResource("ShaderMaterial_fos0i")
-mesh = SubResource("QuadMesh_t5p3f")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1339546523]
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1707196549]
-material = ExtResource("3_fos0i")
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=248715864]
+material = ExtResource("1_7vrkn")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Lights" type="Node" parent="." unique_id=1479145467]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=572762771]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 0, 0)
+light_color = Color(1, 0.3529412, 0.27058825, 1)
+light_energy = 0.4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=23482613]
+environment = SubResource("Environment_dy7ct")
+camera_attributes = SubResource("CameraAttributesPractical_0o4t1")
+compositor = SubResource("Compositor_0k4wn")
+
+[node name="Degenerator" type="Node3D" parent="." unique_id=1035513007]
+script = ExtResource("2_fu7sn")
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=178490557]
+transform = Transform3D(1000, 0, 0, 0, -4.371139e-05, 1, 0, -1000, -4.371139e-08, 0, -13.288376, 0)
+material_override = SubResource("ShaderMaterial_dy7ct")
+mesh = SubResource("QuadMesh_0o4t1")
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1140321682]
+layer = 10
+
+[node name="MainMenu" type="Control" parent="CanvasLayer3" unique_id=978198430 node_paths=PackedStringArray("menu_camera")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_glbon")
+menu_camera = NodePath("../../Camera3D")
+
+[node name="Title" type="Label" parent="CanvasLayer3/MainMenu" unique_id=795476736]
+layout_mode = 0
+offset_left = 317.0
+offset_top = 11.0
+offset_right = 769.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 72
+text = "BACKROOMS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CanvasLayer3/MainMenu" unique_id=344762848]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 94.0
+offset_right = 489.0
+offset_bottom = 117.0
+theme_override_colors/font_color = Color(0.7332878, 0.042097755, 0.03208309, 1)
+text = "AN UNKNOWN LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer3/MainMenu" unique_id=1233964881]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 259.0
+offset_right = 755.0
+offset_bottom = 392.0
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="CanvasLayer3/MainMenu/VBoxContainer" unique_id=1635547910]
+layout_mode = 2
+text = "Play"
+
+[node name="Settings" type="Button" parent="CanvasLayer3/MainMenu/VBoxContainer" unique_id=1835861745]
+layout_mode = 2
+text = "Settings"
+
+[node name="Exit" type="Button" parent="CanvasLayer3/MainMenu/VBoxContainer" unique_id=817877872]
+layout_mode = 2
+text = "Exit"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=964072043]
+transform = Transform3D(0.995714, -0.04659858, 0.079888485, 0.022531053, 0.9599878, 0.27913395, -0.089699216, -0.2761376, 0.9569233, 0, 9.224884, 0)
+
+[connection signal="pressed" from="CanvasLayer3/MainMenu/VBoxContainer/Play" to="CanvasLayer3/MainMenu" method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer3/MainMenu/VBoxContainer/Settings" to="CanvasLayer3/MainMenu" method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer3/MainMenu/VBoxContainer/Exit" to="CanvasLayer3/MainMenu" method="_on_exit_pressed"]

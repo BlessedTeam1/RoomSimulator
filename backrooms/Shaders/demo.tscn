@@ -1,8 +1,58 @@
-[gd_scene format=3 uid="uid://dtfmala58yjil"]
+[gd_scene format=3 uid="uid://bocugpnmuabsn"]
 
-[ext_resource type="Script" uid="uid://b5xhbupi4ot6x" path="res://demo.gd" id="1_demo"]
-[ext_resource type="Script" uid="uid://cep66upiqsv1b" path="res://scenery.gd" id="2_scenery"]
-[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://pixelate_material.tres" id="3_material"]
+[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="3_material"]
+
+[sub_resource type="GDScript" id="GDScript_cxia4"]
+script/source = "extends Node
+## Drives the demo: spins the 3D ring and steps the pixelate settings through a
+## 4 second loop, so you can see pixel_size, palette_steps and dither change
+## without touching anything. The shader needs no script. Leave this file out of
+## your own project.
+
+const LOOP_SECONDS := 4.0
+# [start of the step in seconds, pixel_size, palette_steps, dither]
+const STEPS := [
+	[0.0, 4, 0, false],
+	[0.5, 6, 5, true],
+	[1.5, 6, 5, false],
+	[2.25, 8, 0, false],
+	[3.0, 1, 0, false],
+	[3.5, 4, 0, false],
+]
+
+@onready var ring: MeshInstance3D = $World/Ring
+@onready var effect: ColorRect = $PixelateLayer/Pixelate
+@onready var caption: Label = $UILayer/Caption
+
+var _time := 0.0
+
+
+func _process(delta: float) -> void:
+	_time = fmod(_time + delta, LOOP_SECONDS)
+	var phase := _time / LOOP_SECONDS
+
+	# One full turn per loop, so the last frame meets the first.
+	ring.rotation = Vector3(deg_to_rad(65.0), phase * TAU, 0.0)
+
+	var step: Array = STEPS[0]
+	for candidate: Array in STEPS:
+		if _time >= candidate[0]:
+			step = candidate
+	var material := effect.material as ShaderMaterial
+	material.set_shader_parameter(\"pixel_size\", step[1])
+	material.set_shader_parameter(\"palette_steps\", step[2])
+	material.set_shader_parameter(\"dither\", step[3])
+	caption.text = _describe(step[1], step[2], step[3])
+
+
+func _describe(pixel_size: int, palette_steps: int, dither: bool) -> String:
+	if pixel_size == 1 and palette_steps == 0:
+		return \"pixel_size 1 · effect off\"
+	var text := \"pixel_size %d\" % pixel_size
+	if palette_steps == 0:
+		return text + \" · palette off\"
+	return text + \" · palette_steps %d · dither %s\" % [palette_steps, \"on\" if dither else \"off\"]
+"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dusk"]
 sky_top_color = Color(0.11, 0.16, 0.36, 1)
@@ -31,34 +81,31 @@ outer_radius = 1.1
 rings = 48
 ring_segments = 24
 
-[node name="Demo" type="Node"]
-script = ExtResource("1_demo")
+[node name="Demo" type="Node" unique_id=366815237]
+script = SubResource("GDScript_cxia4")
 
-[node name="World" type="Node3D" parent="."]
+[node name="World" type="Node3D" parent="." unique_id=1756502398]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="World"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1397448042]
 environment = SubResource("Environment_dusk")
 
-[node name="Sun" type="DirectionalLight3D" parent="World"]
-rotation_degrees = Vector3(-40, -30, 0)
+[node name="Sun" type="DirectionalLight3D" parent="World" unique_id=230495557]
+transform = Transform3D(0.8660254, 0.3213938, -0.38302222, 0, 0.76604444, 0.6427876, 0.5, -0.55667037, 0.66341394, 0, 0, 0)
 light_energy = 1.2
 
-[node name="Camera3D" type="Camera3D" parent="World"]
-position = Vector3(0, 0.4, 5)
-rotation_degrees = Vector3(6, 0, 0)
+[node name="Camera3D" type="Camera3D" parent="World" unique_id=98774944]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 0, 0.4, 5)
 fov = 50.0
 
-[node name="Ring" type="MeshInstance3D" parent="World"]
-position = Vector3(1.8, 0.9, 0)
-rotation_degrees = Vector3(65, 0, 0)
+[node name="Ring" type="MeshInstance3D" parent="World" unique_id=1721187924]
+transform = Transform3D(1, 0, 0, 0, 0.42261824, -0.9063078, 0, 0.9063078, 0.42261824, 1.8, 0.9, 0)
 mesh = SubResource("TorusMesh_ring")
 
-[node name="Scenery" type="Node2D" parent="."]
-script = ExtResource("2_scenery")
+[node name="Scenery" type="Node2D" parent="." unique_id=539336494]
 
-[node name="PixelateLayer" type="CanvasLayer" parent="."]
+[node name="PixelateLayer" type="CanvasLayer" parent="." unique_id=304340622]
 
-[node name="Pixelate" type="ColorRect" parent="PixelateLayer"]
+[node name="Pixelate" type="ColorRect" parent="PixelateLayer" unique_id=1081376999]
 material = ExtResource("3_material")
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,10 +114,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="UILayer" type="CanvasLayer" parent="."]
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=131883464]
 layer = 2
 
-[node name="Caption" type="Label" parent="UILayer"]
+[node name="Caption" type="Label" parent="UILayer" unique_id=100995454]
 offset_left = 32.0
 offset_top = 24.0
 offset_right = 832.0

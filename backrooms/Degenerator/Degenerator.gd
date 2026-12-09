@@ -104,3 +104,17 @@ func _add_pillar(pos: Vector3, room: Node3D) -> void:
 	body.add_child(collision)
 	body.position = Vector3(pos.x, bottom + height / 2.0, pos.z)
 	add_child(body)
+
+
+
+
+func _on_play_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_settings_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_exit_pressed() -> void:
+	pass # Replace with function body.
