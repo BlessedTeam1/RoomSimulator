@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dwyhga4hba4p"]
 
-[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="1_7vrkn"]
-[ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator/Degenerator.gd" id="2_fu7sn"]
-[ext_resource type="Shader" uid="uid://bitv7fnucs3fs" path="res://Shaders/ocean.gdshader" id="3_jix8l"]
-[ext_resource type="Script" uid="uid://dqlgqwnadff4q" path="res://MainMenu/main_menu.gd" id="4_glbon"]
+[ext_resource type="Material" uid="uid://b4ovibfrfnm57" path="res://Shaders/pixelate_material.tres" id="1_ajn5b"]
+[ext_resource type="Script" uid="uid://btht3e5bbqt8r" path="res://Degenerator/Degenerator.gd" id="2_po2gx"]
+[ext_resource type="Shader" uid="uid://bitv7fnucs3fs" path="res://Shaders/ocean.gdshader" id="3_kbpwf"]
+[ext_resource type="Script" uid="uid://dqlgqwnadff4q" path="res://MainMenu/main_menu.gd" id="4_jdgnk"]
 
 [sub_resource type="Shader" id="Shader_r0du0"]
 code = "
@@ -185,7 +185,7 @@ as_normal_map = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dy7ct"]
 render_priority = 0
-shader = ExtResource("3_jix8l")
+shader = ExtResource("3_kbpwf")
 shader_parameter/blotch_a = SubResource("NoiseTexture2D_cm0pq")
 shader_parameter/blotch_b = SubResource("NoiseTexture2D_3dxm6")
 shader_parameter/base_color = Color(0.38, 0, 0, 1)
@@ -208,7 +208,7 @@ shader_parameter/ripple_fade_distance = 60.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=737828047]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=248715864]
-material = ExtResource("1_7vrkn")
+material = ExtResource("1_ajn5b")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -229,7 +229,7 @@ camera_attributes = SubResource("CameraAttributesPractical_0o4t1")
 compositor = SubResource("Compositor_0k4wn")
 
 [node name="Degenerator" type="Node3D" parent="." unique_id=1035513007]
-script = ExtResource("2_fu7sn")
+script = ExtResource("2_po2gx")
 
 [node name="Ocean" type="MeshInstance3D" parent="." unique_id=178490557]
 transform = Transform3D(1000, 0, 0, 0, -4.371139e-05, 1, 0, -1000, -4.371139e-08, 0, -13.288376, 0)
@@ -246,7 +246,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("4_glbon")
+script = ExtResource("4_jdgnk")
 menu_camera = NodePath("../../Camera3D")
 
 [node name="Title" type="Label" parent="CanvasLayer3/MainMenu" unique_id=795476736]
