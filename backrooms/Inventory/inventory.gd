@@ -38,7 +38,15 @@ func _ready() -> void:
 	_font = _make_font()
 	_build_ui()
 	changed.connect(_refresh)
+	get_tree().scene_changed.connect(_sync_scene_visibility)
 	_refresh()
+	_sync_scene_visibility()
+
+
+# Autoload остаётся активным между сценами, но UI инвентаря нужен только в игровом уровне.
+func _sync_scene_visibility() -> void:
+	var scene := get_tree().current_scene
+	visible = scene != null and scene.scene_file_path != "res://MainMenu/main_menu.tscn"
 
 
 # ---------- API ----------
