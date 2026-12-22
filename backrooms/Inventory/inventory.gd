@@ -45,6 +45,8 @@ func _ready() -> void:
 
 ## Добавляет предмет. Возвращает, сколько НЕ поместилось (0 = всё добавлено).
 func add(id: String, count: int = 1) -> int:
+	if count <= 0:
+		return count
 	if not ITEMS.has(id):
 		push_warning("Inventory: неизвестный предмет '%s'" % id)
 		return count
@@ -88,7 +90,9 @@ func has(id: String, count: int = 1) -> bool:
 
 
 func remove(id: String, count: int = 1) -> bool:
-	if count_of(id) < count:
+	if count <= 0:
+		return false
+	if not ITEMS.has(id) or count_of(id) < count:
 		return false
 	var left: int = count
 	for i in range(SLOT_COUNT - 1, -1, -1):
