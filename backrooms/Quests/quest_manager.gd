@@ -15,9 +15,9 @@ signal all_completed
 
 # Стартовое задание для текущего уровня (Blood Sea). Потом убери/замени.
 const DEFAULT_TITLE := "Blood Sea"
-const DEFAULT_OBJECTIVES := ["Jump between rooms", "Don't fall"]
+const DEFAULT_OBJECTIVES := ["Find the exit", "Don't fall"]
 
-const TEXT_COLOR := Color(0.88, 0.88, 0.8)
+const TEXT_COLOR := Color(0.72, 0.72, 0.68)
 const DONE_COLOR := "#7a7a6a"
 
 var level_title: String = ""
@@ -29,10 +29,44 @@ var _tween: Tween
 
 func _ready() -> void:
 	layer = 10
+
 	_build_ui()
-	call_deferred("set_level", DEFAULT_TITLE, DEFAULT_OBJECTIVES)
+
+	_label.show()
+	_label.modulate = Color.WHITE
+
+	get_tree().scene_changed.connect(_on_scene_changed)
+
+	set_level(DEFAULT_TITLE, DEFAULT_OBJECTIVES)
+
+	call_deferred("_sync_hud_with_scene")
+
+func _on_scene_changed() -> void:
+	_sync_hud_with_scene()
 
 
+func _sync_hud_with_scene() -> void:
+	var scene := get_tree().current_scene
+
+	if scene == null:
+		print("[Quests] ERROR: current_scene is NULL")
+		return
+
+	var scene_path := scene.scene_file_path.get_file().get_basename().to_lower()
+	var scene_name := scene.name.to_lower()
+
+	print("[Quests] Scene path: ", scene.scene_file_path)
+	print("[Quests] Scene name: ", scene.name)
+
+	if scene_path == "main_menu" or scene_name == "main_menu":
+		_label.hide()
+		print("[Quests] HUD hidden")
+	else:
+		_label.show()
+		_label.modulate = Color.WHITE
+		_refresh()
+		print("[Quests] HUD visible")
+	
 # ---------- API ----------
 
 func set_level(title: String, texts: Array = []) -> void:
@@ -52,6 +86,13 @@ func add_objective(text: String) -> int:
 	_refresh()
 	_flash()
 	return idx
+
+
+func set_objective_text(index: int, text: String) -> void:
+	if index < 0 or index >= objectives.size() or objectives[index]["text"] == text:
+		return
+	objectives[index]["text"] = text
+	_refresh()
 
 
 func complete(index: int) -> void:
@@ -81,7 +122,8 @@ func all_done() -> bool:
 
 
 func set_hud_visible(value: bool) -> void:
-	_label.visible = value
+	if is_instance_valid(_label):
+		_label.visible = value
 
 
 # ---------- ввод (дебаг) ----------
@@ -117,37 +159,54 @@ func _build_ui() -> void:
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.position = Vector2(16, 12)
 	_label.custom_minimum_size = Vector2(520, 0)
+
 	var font := _make_font()
 	_label.add_theme_font_override("normal_font", font)
-	_label.add_theme_font_size_override("normal_font_size", 16)
+	_label.add_theme_font_size_override("normal_font_size", 24)
 	_label.add_theme_color_override("default_color", TEXT_COLOR)
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_label.add_theme_constant_override("outline_size", 4)
+	_label.add_theme_constant_override("outline_size", 2)
+
 	add_child(_label)
 
 
 func _refresh() -> void:
+	if not is_instance_valid(_label):
+		return
+
 	var lines := PackedStringArray()
 	lines.append("[color=#ffffff]Level: %s[/color]" % level_title)
+
 	for o in objectives:
 		if o["done"]:
 			lines.append("[color=%s][s]- %s[/s][/color]" % [DONE_COLOR, o["text"]])
 		else:
 			lines.append("- %s" % o["text"])
+
 	_label.text = "\n".join(lines)
 
 
 func _fade_in() -> void:
-	if _tween:
+	if not is_instance_valid(_label):
+		return
+
+	if _tween and _tween.is_running():
 		_tween.kill()
+
 	_label.modulate = Color(1, 1, 1, 0)
+
 	_tween = create_tween()
 	_tween.tween_property(_label, "modulate:a", 1.0, 1.0)
 
 
 func _flash() -> void:
-	if _tween:
+	if not is_instance_valid(_label):
+		return
+
+	if _tween and _tween.is_running():
 		_tween.kill()
+
 	_label.modulate = Color(1.0, 1.0, 0.5, 1.0)
+
 	_tween = create_tween()
 	_tween.tween_property(_label, "modulate", Color.WHITE, 0.6)

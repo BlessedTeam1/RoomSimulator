@@ -9,9 +9,29 @@ extends Control
 
 func _ready() -> void:
 	show()
+	_set_game_hud(false)
+	if ResourceLoader.exists("res://Fonts/hud.ttf"):
+		var menu_theme := Theme.new()
+		menu_theme.default_font = load("res://Fonts/hud.ttf")
+		theme = menu_theme
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if menu_camera:
 		menu_camera.make_current()
+
+
+# Меню уходит из дерева (запустили игру) — возвращаем инвентарь
+func _exit_tree() -> void:
+	_set_game_hud(true)
+
+
+# Autoload ищем по пути: если он не зарегистрирован, меню всё равно запустится
+func _set_game_hud(value: bool) -> void:
+	var inventory := get_node_or_null("/root/Inventory")
+	if inventory:
+		inventory.visible = value
+	var quests := get_node_or_null("/root/Quests")
+	if quests:
+		quests.set_hud_visible(value)
 
 
 func _on_new_game_pressed() -> void:

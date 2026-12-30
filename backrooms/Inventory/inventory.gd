@@ -132,6 +132,9 @@ func use_selected() -> void:
 # ---------- ввод ----------
 
 func _unhandled_input(event: InputEvent) -> void:
+	# пока инвентарь скрыт (главное меню), ввод не обрабатываем
+	if not visible:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_TAB:
 			_panel.visible = not _panel.visible

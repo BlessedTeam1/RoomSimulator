@@ -2,8 +2,8 @@ extends CharacterBody3D
 
 # Настройки игрока
 @export var speed = 5.0
-@export var fly_speed = 15.0
-@export var jump_velocity = 20.0
+@export var fly_speed = 1.0
+@export var jump_velocity = 5.0
 @export var mouse_sensitivity = 0.002
 var can_control: bool = true
 # God Mode / Noclip

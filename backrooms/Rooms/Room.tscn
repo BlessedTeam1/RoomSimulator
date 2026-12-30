@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gkfmgrgpaeca"]
 
-[ext_resource type="PackedScene" path="res://Rooms/CeilingLight.tscn" id="1_pchdy"]
+[ext_resource type="PackedScene" uid="uid://7n3vob61opnd" path="res://Rooms/CeilingLight.tscn" id="1_pchdy"]
 [ext_resource type="PackedScene" uid="uid://cldfrxvapj68k" path="res://Rooms/Wall.tscn" id="1_wall"]
 
 [sub_resource type="Gradient" id="Gradient_u3qo1"]
